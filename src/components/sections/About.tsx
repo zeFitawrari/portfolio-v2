@@ -56,7 +56,7 @@ export function About() {
                 height={640}
                 loading="lazy"
                 decoding="async"
-                alt={`${profile.name} working at his desk`}
+                alt="Portrait of Melese Tesfa"
                 className="block h-auto w-full object-cover"
               />
             </div>

@@ -37,7 +37,7 @@ export const projects: ProjectItem[] = [
       'Interactive car dealership storefront for Addis Ababa with hero showcase, vehicle highlights, and showroom contact details.',
     details:
       'A web storefront built for AutoHub Addis featuring a full-width hero banner, browse navigation, trust highlights, featured vehicles section, and Addis Ababa showroom contact information.',
-    tech: ['Web', 'Responsive UI', 'Vercel'],
+    tech: ['React', 'TypeScript', 'Tailwind CSS', 'Supabase'],
     liveUrl: 'https://project-5n4hpq5hz-melese-tesfas-projects.vercel.app/',
     status: 'live',
     image: {
@@ -162,33 +162,18 @@ export const projects: ProjectItem[] = [
     gradient: ['#2563eb', '#1e293b'],
   },
   {
-    id: 'mobile-todo-apps',
-    title: 'To-Do Mobile Apps',
+    id: 'mobile-apps',
+    title: 'Flutter and React Native apps',
     category: 'mobile',
     published: true,
     summary:
-      'Cross-platform task management mobile applications built with Flutter and React Native.',
+      'Cross-platform To-Do apps and exam system apps built with Flutter and React Native.',
     details:
-      'Mobile To-Do applications built between 2024 and 2026 using Flutter and React Native. Public demo links are not published yet.',
+      'Cross-platform mobile applications — including To-Do apps and exam system apps — built between 2024 and 2026 using Flutter and React Native.',
     tech: ['Flutter', 'React Native'],
     status: 'offline',
-    statusNote: 'Public repository or store link not published yet.',
+    statusNote: 'Screenshots and public repository links are not published yet.',
     period: '2024 – 2026',
     gradient: ['#0d9488', '#0f172a'],
-  },
-  {
-    id: 'mobile-exam-apps',
-    title: 'Exam System Mobile Apps',
-    category: 'mobile',
-    published: true,
-    summary:
-      'Cross-platform mobile exam applications built with Flutter and React Native.',
-    details:
-      'Mobile exam system applications built between 2024 and 2026 using Flutter and React Native. Public demo links are not published yet.',
-    tech: ['Flutter', 'React Native'],
-    status: 'offline',
-    statusNote: 'Public repository or store link not published yet.',
-    period: '2024 – 2026',
-    gradient: ['#7c3aed', '#0f172a'],
   },
 ];

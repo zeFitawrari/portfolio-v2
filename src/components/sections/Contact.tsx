@@ -396,7 +396,7 @@ export function Contact() {
                   )}
                 </div>
 
-                <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <div>
                   <Button
                     type="submit"
                     variant="primary"
@@ -412,16 +412,10 @@ export function Contact() {
                     ) : (
                       <>
                         <Send className="h-4 w-4" aria-hidden="true" />
-                        {web3formsKey ? 'Send Message' : 'Open in Email App'}
+                        Send Message
                       </>
                     )}
                   </Button>
-
-                  {!web3formsKey && (
-                    <p className="text-xs text-[var(--color-text-muted)]">
-                      Uses your default email client until Web3Forms is configured.
-                    </p>
-                  )}
                 </div>
 
                 <div aria-live="polite" className="min-h-5">

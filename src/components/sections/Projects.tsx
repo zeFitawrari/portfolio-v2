@@ -129,7 +129,7 @@ export function Projects() {
                 id="projects-heading"
                 eyebrow="Projects"
                 title="Selected web and mobile work"
-                subtitle="Live demos, open repositories, and mobile builds. Select any card for details."
+                subtitle="Web demos, repositories and mobile work. Select any card for details."
               />
             </div>
           </Reveal>
