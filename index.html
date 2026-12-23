@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" data-theme="dark" class="dark" suppressHydrationWarning>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Melese Tesfa | Software Developer</title>
+    <meta
+      name="description"
+      content="Portfolio of Melese Tesfa — Full Stack Web and Mobile Software Developer &amp; UI/UX Designer based in Addis Ababa, Ethiopia."
+    />
+    <meta name="author" content="Melese Tesfa" />
+    <meta name="theme-color" content="#0a0f1a" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)" />
+
+    <link rel="canonical" href="__SITE_URL__/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="__SITE_URL__/" />
+    <meta property="og:title" content="Melese Tesfa | Software Developer" />
+    <meta
+      property="og:description"
+      content="Full-stack developer working with React, JavaScript and Flutter, based in Addis Ababa, Ethiopia."
+    />
+    <meta property="og:image" content="__SITE_URL__/og-preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Melese Tesfa — Software Developer Portfolio" />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Melese Tesfa | Software Developer" />
+    <meta
+      name="twitter:description"
+      content="Full-stack developer working with React, JavaScript and Flutter, based in Addis Ababa, Ethiopia."
+    />
+    <meta name="twitter:image" content="__SITE_URL__/og-preview.png" />
+
+    <!-- Preload Latin-subset variable fonts used above the fold -->
+    <link
+      rel="preload"
+      href="/fonts/space-grotesk-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/inter-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- Prevent theme flash before first paint (matches Zustand persist key) -->
+    <script>
+      (function () {
+        try {
+          var raw = localStorage.getItem('melese-portfolio-theme');
+          var parsed = raw ? JSON.parse(raw) : null;
+          var persisted = parsed && parsed.state && parsed.state.theme;
+          var theme =
+            persisted === 'light' || persisted === 'dark'
+              ? persisted
+              : window.matchMedia('(prefers-color-scheme: light)').matches
+                ? 'light'
+                : 'dark';
+          var root = document.documentElement;
+          root.classList.add('js');
+          root.dataset.theme = theme;
+          root.classList.toggle('dark', theme === 'dark');
+          root.classList.toggle('light', theme === 'light');
+          root.style.colorScheme = theme;
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

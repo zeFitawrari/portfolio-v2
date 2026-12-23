@@ -1,0 +1,228 @@
+@import "tailwindcss";
+
+/* Self-hosted Latin-subset variable fonts */
+@font-face {
+  font-family: 'Space Grotesk Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 700;
+  src: url('/fonts/space-grotesk-latin-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Inter Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('/fonts/inter-latin-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Tailwind v4 Design Tokens */
+@theme {
+  --font-display: 'Space Grotesk Variable', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  --color-brand-navy: #0a0f1a;
+  --color-brand-orange: #e87532;
+  --color-brand-orange-deep: #b84a0f;
+
+  --radius-card: 1.25rem;
+  --radius-input: 0.75rem;
+}
+
+/* Dark Theme (Default) — WCAG AA verified */
+:root,
+[data-theme='dark'] {
+  --color-bg: #0a0f1a;
+  --color-surface: #111827;
+  --color-surface-elevated: #1a2438;
+  --color-border: rgba(148, 163, 184, 0.16);
+  --color-text: #f3f5f8;
+  --color-text-muted: #9aa6b8;
+  --color-accent: #e87532;
+  --color-accent-text: #e87532;
+  --color-accent-btn: #e87532;
+  --color-accent-btn-hover: #f28b4b;
+  --color-on-accent: #0a0f1a;
+  --color-accent-soft: rgba(232, 117, 50, 0.12);
+  --color-accent-border: rgba(232, 117, 50, 0.34);
+  --color-glass: rgba(10, 15, 26, 0.76);
+  --color-card-glow: rgba(232, 117, 50, 0.14);
+}
+
+/* Light Theme — WCAG AA verified (#b84a0f bg with #ffffff ink = 5.22:1) */
+[data-theme='light'] {
+  --color-bg: #f8fafc;
+  --color-surface: #ffffff;
+  --color-surface-elevated: #f1f5f9;
+  --color-border: rgba(15, 23, 42, 0.12);
+  --color-text: #0f172a;
+  --color-text-muted: #475569;
+  --color-accent: #e87532;
+  --color-accent-text: #b84a0f;
+  --color-accent-btn: #b84a0f;
+  --color-accent-btn-hover: #9e3d0a;
+  --color-on-accent: #ffffff;
+  --color-accent-soft: rgba(184, 74, 15, 0.09);
+  --color-accent-border: rgba(184, 74, 15, 0.28);
+  --color-glass: rgba(248, 250, 252, 0.84);
+  --color-card-glow: rgba(184, 74, 15, 0.12);
+}
+
+/* Base rules */
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+  transition: background-color 250ms ease, color 250ms ease;
+}
+
+section[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+/* Glass navbar */
+.navbar-glass {
+  background-color: var(--color-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Hydration-safe theme toggle icons (pure CSS visibility) */
+.theme-icon-sun {
+  display: inline-block;
+}
+.theme-icon-moon {
+  display: none;
+}
+[data-theme='light'] .theme-icon-sun {
+  display: none;
+}
+[data-theme='light'] .theme-icon-moon {
+  display: inline-block;
+}
+
+/* Soft hero radial gradient background */
+.hero-ambient {
+  background:
+    radial-gradient(60% 50% at 80% 20%, rgba(232, 117, 50, 0.14), transparent 70%),
+    radial-gradient(50% 45% at 15% 75%, rgba(56, 189, 248, 0.08), transparent 70%);
+}
+[data-theme='light'] .hero-ambient {
+  background:
+    radial-gradient(60% 50% at 80% 20%, rgba(232, 117, 50, 0.12), transparent 70%),
+    radial-gradient(50% 45% at 15% 75%, rgba(14, 165, 233, 0.07), transparent 70%);
+}
+
+/* CSS Hero entrance: never hides headline or LCP photo at opacity: 0 */
+@keyframes hero-settle {
+  from {
+    transform: translateY(10px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.hero-enter {
+  animation: hero-settle 450ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-enter-delay-1 {
+  animation: hero-settle 480ms cubic-bezier(0.22, 1, 0.36, 1) 60ms both;
+}
+
+.hero-enter-delay-2 {
+  animation: hero-settle 500ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
+}
+
+/* Below-the-fold scroll reveal (progressive enhancement: visible if JS is disabled) */
+.js .reveal-block {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.js .reveal-block.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes soft-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.project-card-enter {
+  animation: soft-enter 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.faq-panel-enter {
+  animation: soft-enter 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Hover effects ONLY on devices that support hover */
+@media (hover: hover) {
+  .card-interactive:hover {
+    transform: translateY(-4px);
+    border-color: var(--color-accent-border);
+    box-shadow: 0 18px 40px -18px var(--color-card-glow);
+  }
+
+  .card-interactive:hover .card-media-zoom {
+    transform: scale(1.04);
+  }
+}
+
+/* Respect user reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  body {
+    transition: none;
+  }
+
+  .hero-enter,
+  .hero-enter-delay-1,
+  .hero-enter-delay-2,
+  .project-card-enter,
+  .faq-panel-enter {
+    animation: none;
+  }
+
+  .reveal-block {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .card-interactive:hover,
+  .card-interactive:hover .card-media-zoom {
+    transform: none;
+  }
+}
